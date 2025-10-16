@@ -1,0 +1,140 @@
+# AuralMind Default Configuration
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/auralmind.log"
+
+# Feature extraction settings
+feature_extraction:
+  # Audio processing
+  sample_rate: 22050
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+  
+  # Tempo & Beat tracking
+  use_beat_tracking: true
+  onset_frames: true
+  
+  # Spectral features
+  extract_spectral_centroids: true
+  extract_mfcc: true
+  n_mfcc: 13
+  
+  # Chroma features
+  extract_chroma: true
+  n_chroma: 12
+  
+  # Quality metrics
+  compute_loudness: true
+  compute_dynamic_range: true
+  
+  # Stem separation
+  use_stem_separation: false  # Requires Demucs/Spleeter
+  stem_separation_model: "demucs"  # "demucs" or "spleeter"
+  
+  # Pitch detection
+  use_pitch_detection: false  # Requires TorchCrepe
+
+# Semantic tagging settings
+semantic_tagging:
+  # Genre classification
+  genre_model: "musicnn"  # or "clap"
+  top_k_genres: 5
+  
+  # Mood/emotion
+  predict_mood: true
+  predict_valence_energy: true
+  
+  # Section detection
+  detect_sections: true
+  section_types: ["intro", "verse", "chorus", "bridge", "outro"]
+  
+  # Instrument classification
+  predict_instruments: true
+  confidence_threshold: 0.5
+
+# Description generation settings
+generation:
+  # Model configuration
+  model_name: "distilgpt2"  # Lightweight baseline
+  # model_name: "gpt2"  # Standard
+  # model_name: "meta-llama/Llama-2-7b"  # Large (requires more resources)
+  
+  # Generation parameters
+  max_length: 200
+  num_paragraphs: 3
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.2
+  
+  # Fine-tuning
+  use_finetuned: false
+  finetuned_model_path: "data/models/fine_tuned_llm"
+  
+  # Prompt engineering
+  prompt_template: "default"  # Location: src/generation/prompts/
+  include_features_in_prompt: true
+  
+  # Rating generation
+  include_rating: true
+  rating_calibration: "linear"  # "linear" or "learned"
+
+# Evaluation settings
+evaluation:
+  # Metrics to compute
+  compute_accuracy: true
+  compute_coherence: true
+  compute_richness: true
+  
+  # Quality thresholds
+  accuracy_threshold: 0.7
+  coherence_threshold: 0.65
+  richness_threshold: 0.75
+  
+  # Reference data (for accuracy comparison)
+  use_reference_descriptions: false
+  reference_data_path: "data/references/"
+
+# Pipeline configuration
+pipeline:
+  # Device
+  device: "cuda"  # "cuda" or "cpu"
+  use_mixed_precision: true
+  
+  # Processing
+  cache_features: true
+  cache_dir: ".cache/auralmind"
+  parallel_processing: true
+  num_workers: 4
+  
+  # Output
+  output_format: "json"  # "json" or "yaml"
+  save_intermediate_results: false
+  
+  # Timeouts
+  timeout_seconds: 300
+  max_retries: 3
+
+# Data paths
+data:
+  sample_dir: "data/samples/"
+  model_dir: "data/models/"
+  output_dir: "outputs/"
+  cache_dir: ".cache/"
+
+# API settings (for future API deployment)
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  workers: 4
+
+# Experimental features
+experimental:
+  use_ensemble_models: false
+  streaming_mode: false
+  real_time_processing: false
